@@ -277,9 +277,9 @@ footer .sig b{background:linear-gradient(90deg,var(--cyan),var(--lime));-webkit-
   <aside class="sidebar">
     <div>
       <div class="logo"><span class="w">WILL</span><span class="a">ARCADE</span></div>
-      <div class="logo-sub">Biblioteca de jogos</div>
+      <div class="logo-sub">Jogos e projetos</div>
     </div>
-    <div class="hud">SISTEMA ONLINE<br><b id="hudCount">— JOGOS</b> na biblioteca · 3 jogáveis aqui dentro</div>
+    <div class="hud">SISTEMA ONLINE<br><b id="hudCount">— ITENS</b> na biblioteca · 3 jogáveis aqui dentro</div>
     <nav class="nav" aria-label="Navegação principal">
       <button type="button" data-nav="inicio" class="active">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
@@ -295,7 +295,7 @@ footer .sig b{background:linear-gradient(90deg,var(--cyan),var(--lime));-webkit-
       <div class="side-title"><span>Minha biblioteca</span><span aria-hidden="true">★</span></div>
       <div class="side-list" id="sideList"></div>
     </div>
-    <div class="side-foot">Jogos originais do Will + 3 mini-jogos jogáveis aqui dentro. Toque em ★ num card para guardar aqui.</div>
+    <div class="side-foot">Jogos e projetos originais do Will + 3 mini-jogos jogáveis aqui dentro. Toque em ★ num card para guardar aqui.</div>
   </aside>
 
   <main class="main" id="topo">
@@ -335,7 +335,7 @@ footer .sig b{background:linear-gradient(90deg,var(--cyan),var(--lime));-webkit-
 
     <footer>
       <span id="footCount"></span>
-      <span class="sig"><b>WILL ARCADE</b> — jogos de Willian Muller</span>
+      <span class="sig"><b>WILL ARCADE</b> — jogos e projetos de Willian Muller</span>
     </footer>
   </main>
 </div>
@@ -369,6 +369,14 @@ footer .sig b{background:linear-gradient(90deg,var(--cyan),var(--lime));-webkit-
 "use strict";
 /* ================= dados ================= */
 var GAMES=[
+ {id:"fluxer",title:"Fluxer",cat:"Projetos",art:"fluxer",colors:["#140404","#3a0a0a","#ff2d3f"],
+  desc:"CRM para empresas que vendem pelo WhatsApp, com agente de IA treinável para cada produto. Projeto destaque do Will.",
+  long:"O Fluxer é o CRM criado pelo Will para empresas que vendem pelo WhatsApp: pipeline em kanban, caixa de entrada unificada, automações e, no coração, um agente de IA treinável para cada produto, com painel de conversão e teste A/B de prompts. Visual vermelho e preto, código aberto no GitHub.",
+  tags:["CRM","WhatsApp","IA de vendas"],url:"https://github.com/WillMuller/Fluxer"},
+ {id:"forkwords",title:"Forkwords",cat:"Projetos",art:"forkwords",colors:["#12061f","#2d1060","#a855f7"],
+  desc:"Gestão e estoque completo: produtos, PDV com baixa automática, clientes, fornecedores e financeiro.",
+  long:"Sistema de gestão e estoque criado pelo Will: dashboard com indicadores e gráficos, controle de produtos e estoque com alerta de itens acabando, vendas no PDV com baixa automática, clientes, fornecedores e financeiro com contas a pagar e receber. Visual roxo e preto, código aberto no GitHub.",
+  tags:["Gestão","Estoque","PDV"],url:"https://github.com/WillMuller/Forkwords"},
  {id:"mundo-pixel",title:"Mundo Pixel",cat:"Arcade",playable:true,art:"pixel",colors:["#0b3d1e","#14532d","#a6ff3e"],
   desc:"Explore um mundo de grama e árvores, colete madeira, pedra e frutas e desvie dos slimes. Jogável aqui, sem instalar nada.",
   long:"Um mundo aberto em pixel art para explorar no toque ou no teclado. Ande pela floresta, colete madeira das árvores, pedra das rochas e frutas para recuperar os corações — mas cuidado: os slimes patrulham a mata e tiram sua vida. Quanto mais coletar, mais pontos.",
@@ -414,8 +422,8 @@ var GAMES=[
   long:"O clássico puzzle de lógica: cada número diz quantas minas estão ao redor. Marque as bandeiras onde tem certeza e abra o resto do campo sem explodir. Código aberto no GitHub do Will.",
   tags:["Puzzle","Lógica","Clássico"],url:"https://github.com/WillMuller/Game_C-1"}
 ];
-var CATS=["Todos","Plataforma","Cartas","Puzzle","Arcade"];
-var FEATURED=["mundo-pixel","masmorras","duel-deck","super-aventura","2048"];
+var CATS=["Todos","Projetos","Plataforma","Cartas","Puzzle","Arcade"];
+var FEATURED=["fluxer","mundo-pixel","forkwords","masmorras","duel-deck","super-aventura","2048"];
 var byId={}; GAMES.forEach(function(g){byId[g.id]=g});
 var state={cat:"Todos",query:"",onlyFav:false,favs:{},records:{}};
 var $=function(s){return document.querySelector(s)};
@@ -513,6 +521,26 @@ function drawCover(cv,g){
           ctx.font="900 "+Math.round((t[0]>=1000?1.55:2)*v)+"px Orbitron,sans-serif";
           ctx.fillText(String(t[0]),(tx+3.15)*u,(ty+3.35)*v)}
       });break;
+    case "fluxer":
+      /* painel CRM: colunas do pipeline + balões de conversa */
+      R(0,16.5,32,3.5,"#1c0505");R(0,16.5,32,.35,"#ff2d3f");
+      [[3,"#ff2d3f",3],[11.5,"#ff6b4a",2],[20,"#ffb020",4]].forEach(function(col){
+        R(col[0],4.5,7,11,"rgba(255,255,255,.08)");R(col[0],4.5,7,1.1,col[1]);
+        for(var k=0;k<col[2];k++){R(col[0]+.7,6.4+k*2.7,5.6,2,"rgba(255,255,255,.92)");
+          R(col[0]+1.1,6.9+k*2.7,3.4,.55,col[1]);R(col[0]+1.1,7.7+k*2.7,2.2,.45,"#9ca3af")}});
+      R(24.6,1.6,5.6,2.6,"#22c55e");R(25.4,2.4,4,.6,"#052e16");R(25.4,3.2,2.6,.5,"#052e16");
+      R(1.2,1.4,4.6,2.4,"#f8fafc");R(1.9,2.1,3.2,.55,"#ff2d3f");R(1.9,2.9,2,.45,"#9ca3af");break;
+    case "forkwords":
+      /* prateleiras de estoque + caixas + código de barras */
+      R(0,16.5,32,3.5,"#1a0b2e");R(0,16.5,32,.35,"#a855f7");
+      [7.5,11.5,15.5].forEach(function(sy){R(2,sy,20,.55,"#7c3aed")});
+      [[3,4.2,"#a855f7"],[7,4.2,"#c084fc"],[11,4.2,"#7c3aed"],[15,4.2,"#e9d5ff"],
+       [4,8.2,"#c084fc"],[8.5,8.2,"#a855f7"],[13,8.2,"#e9d5ff"],[17,8.2,"#7c3aed"],
+       [3,12.2,"#7c3aed"],[7.5,12.2,"#e9d5ff"],[12,12.2,"#a855f7"],[16.5,12.2,"#c084fc"]]
+       .forEach(function(b){R(b[0],b[1],3.2,3.3,b[2]);R(b[0],b[1]+1.35,3.2,.55,"rgba(0,0,0,.35)");R(b[0]+1.35,b[1],.5,3.3,"rgba(255,255,255,.45)")});
+      R(23.5,5,7,9.5,"#f8fafc");R(23.5,5,7,1.4,"#a855f7");
+      [0,.9,1.5,2.6,3.2,4.4,5.1].forEach(function(off,i){R(24.3+off,8, i%2?.35:.55,4.4,"#12061f")});
+      R(24.3,13.2,5.4,.6,"#a855f7");break;
   }
   /* brilho diagonal holograma */
   var sheen=ctx.createLinearGradient(0,0,W,H);
@@ -539,7 +567,7 @@ function renderFilters(){
 }
 function renderGrid(){
   var list=visibleGames(),grid=$("#grid");
-  $("#gridCount").textContent=list.length+(list.length===1?" jogo":" jogos")+(state.onlyFav?" nos favoritos":"");
+  $("#gridCount").textContent=list.length+(list.length===1?" item":" itens")+(state.onlyFav?" nos favoritos":"");
   if(!list.length){
     grid.innerHTML='<div class="empty"><b>Nenhum jogo por aqui</b>'+
       (state.onlyFav?"Você ainda não favoritou nenhum jogo nessa seleção. Toque na estrela de um card para guardar aqui."
@@ -1125,8 +1153,8 @@ function start2048(){
 }
 
 /* ================= início ================= */
-$("#hudCount").textContent=GAMES.length+" JOGOS";
-$("#footCount").textContent=GAMES.length+" jogos na biblioteca · "+
+$("#hudCount").textContent=GAMES.length+" ITENS";
+$("#footCount").textContent=GAMES.length+" itens na biblioteca · "+
   GAMES.filter(function(g){return g.playable}).length+" jogáveis aqui dentro · "+
   GAMES.filter(function(g){return !g.playable}).length+" no GitHub";
 renderAll();
